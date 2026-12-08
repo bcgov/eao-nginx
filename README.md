@@ -4,7 +4,7 @@ nginx reverse proxy that runs on the dev OpenShift namespace only. It carries no
 
 ## Documentation
 
-See the **[Reverse Proxy Configuration](https://github.com/bcgov/eagle-dev-guides/wiki/Reverse-Proxy-Configuration)** wiki page for:
+See the page `/platform/reverse-proxy-configuration/` on the [docs site](https://docs-prod-fghdb3gjf6cehmdk.a01.azurefd.net) (IDIR sign-in required) for:
 - Routing configuration
 - Environment variables
 - Deployment procedures
