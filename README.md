@@ -1,6 +1,6 @@
 # eao-nginx (rproxy)
 
-nginx reverse proxy that runs on the dev OpenShift namespace only. It carries no traffic on test or prod, and it is not part of local development: the frontends proxy from their own dev servers.
+nginx reverse proxy that is deployed in the dev OpenShift namespace only and is scaled to 0 replicas there, so it serves nothing. It is not part of local development: the frontends proxy from their own dev servers.
 
 ## Documentation
 
@@ -18,7 +18,9 @@ See the page `/platform/reverse-proxy-configuration/` on the [docs site](https:/
 
 ## State
 
-rproxy runs in dev only: 1 replica, serving `/` on `eagle-dev.apps.silver.devops.gov.bc.ca` through Route `eagle-public` and proxying to the Azure test beta site. The test release is uninstalled and the prod Deployment is at 0 replicas; both values files set `replicaCount: 0`. Public traffic goes to Azure Front Door (`eagle-edge`).
+rproxy is deployed in dev only, at 0 replicas. The dev Route `eagle-public` still points at the `rproxy` Service, so `/` on `eagle-dev.apps.silver.devops.gov.bc.ca` returns 503. `/api` on that host is served by eagle-api through its own Route and keeps working. To bring the dev proxy back, set `replicaCount: 1` in `helm/rproxy/values-dev.yaml` and merge to `master`; the dev deploy workflow applies it.
+
+Test has no rproxy Deployment, Service or Route; only the Helm release record and two NetworkPolicies named for it remain. Prod has no rproxy release. `values-test.yaml` and `values-prod.yaml` set `replicaCount: 0`. Public traffic goes to Azure Front Door (`eagle-edge`).
 
 ## Operations notes
 
