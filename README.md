@@ -4,11 +4,10 @@ nginx reverse proxy that runs on the dev OpenShift namespace only. It carries no
 
 ## Documentation
 
-See the page `/platform/reverse-proxy-configuration/` on the [docs site](https://docs-prod-fghdb3gjf6cehmdk.a01.azurefd.net) (IDIR sign-in required) for:
-- Routing configuration
-- Environment variables
-- Deployment procedures
-- Troubleshooting
+See the page `/platform/reverse-proxy-configuration/` on the [docs site](https://docs-prod-fghdb3gjf6cehmdk.a01.azurefd.net/platform/reverse-proxy-configuration/) (IDIR sign-in required) for:
+- State per environment
+- Dev upstreams
+- OpenShift Routes in dev and test
 
 ## Quick Reference
 
